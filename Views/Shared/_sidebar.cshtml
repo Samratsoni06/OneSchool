@@ -1,0 +1,39 @@
+﻿
+<!-- ================= SIDEBAR ================= -->
+<div id="sidebar">
+    <div class="brand-box">
+        <i class="fas fa-school"></i>
+        <span class="brand-text">One School</span>
+    </div>
+
+    <ul class="nav flex-column mt-2">
+
+        <li>
+            <a class="nav-link active-parent menu-toggle">
+                <i class="fas fa-home"></i><span class="menu-text">Dashboard</span>
+            </a>
+        </li>
+
+        <li>
+            <a class="nav-link menu-toggle" data-bs-toggle="collapse" href="#studentMenu">
+                <i class="fas fa-user-graduate"></i><span class="menu-text">Students</span>
+            </a>
+            <ul class="collapse submenu" id="studentMenu">
+                <li><a class="nav-link submenu-link"><i class="fas fa-list"></i>Student List</a></li>
+                <li><a class="nav-link submenu-link"><i class="fas fa-user-plus"></i>Admission</a></li>
+                <li><a class="nav-link submenu-link"><i class="fas fa-calendar-check"></i>Attendance</a></li>
+            </ul>
+        </li>
+
+        <li>
+            <a class="nav-link menu-toggle" data-bs-toggle="collapse" href="#teacherMenu">
+                <i class="fas fa-chalkboard-teacher"></i><span class="menu-text">Teachers</span>
+            </a>
+            <ul class="collapse submenu" id="teacherMenu">
+                <li><a class="nav-link submenu-link"><i class="fas fa-users"></i>Teacher List</a></li>
+                <li><a class="nav-link submenu-link"><i class="fas fa-book-open"></i>Subjects</a></li>
+            </ul>
+        </li>
+
+    </ul>
+</div>

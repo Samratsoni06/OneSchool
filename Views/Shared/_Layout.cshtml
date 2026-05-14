@@ -1,0 +1,84 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - OneSchool</title>
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    @* <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet"> *@
+
+    <link rel="stylesheet" href="~/css/all.min.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/datatables.bootstrap5.min.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/OneSchool.styles.css" asp-append-version="true" />
+
+</head>
+<body>
+    <div id="overlay"></div>
+    <header>
+        @await Html.PartialAsync("_navbar")
+        @await Html.PartialAsync("_sidebar")
+
+    </header>
+    <div class="container-fluid">
+        <main role="main" class="pb-3" id="content">
+            @RenderBody()
+        </main>
+    </div>
+
+    @*<footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2026 - OneSchool
+        </div>
+    </footer> *@
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/datatables.bootstrap5.min.js"></script>
+    <script src="~/js/jquery.datatables.min.js"></script>
+
+    @*<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script> *@
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+    <script>
+        $(function () {
+
+          $('#tblDatatable').DataTable({ pageLength: 5 });
+
+          $('.menu-toggle').on('click', function () {
+            $('.collapse').not($(this).next()).collapse('hide');
+            $('.menu-toggle').removeClass('active-parent');
+            $(this).addClass('active-parent');
+          });
+
+          $('.submenu-link').on('click', function () {
+            $('.submenu-link').removeClass('active');
+            $(this).addClass('active');
+          });
+
+          $('#sidebarToggle').on('click', function () {
+            if (window.innerWidth <= 768) {
+              $('#sidebar').toggleClass('mobile-open');
+              $('#overlay').toggleClass('show');
+            } else {
+              $('#sidebar').toggleClass('collapsed');
+              $('.navbar').toggleClass('collapsed');
+              $('#content').toggleClass('collapsed');
+            }
+          });
+
+          $('#overlay').on('click', function () {
+            $('#sidebar').removeClass('mobile-open');
+            $(this).removeClass('show');
+          });
+
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
