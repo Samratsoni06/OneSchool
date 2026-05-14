@@ -22,7 +22,6 @@ namespace OneSchool.Controllers
         }
 
         [AllowAnonymous]
-        [HttpGet("login")]
         public IActionResult Login()
         {
             return View();
